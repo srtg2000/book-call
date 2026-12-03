@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1-on-1 CRM &amp; WhatsApp API Setup Call — Shivam Raghuvanshi</title>
+  <meta name="description" content="Book a free 30-minute 1-on-1 CRM & WhatsApp API Setup Call with Shivam Raghuvanshi via Google Meet (IST)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #090b0f;
+      --bg-card: #11141b;
+      --bg-elevated: #171b24;
+      --bg-elevated-hover: #1e2330;
+      --bg-input: #0d1016;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-focus: #6366f1;
+      --text-primary: #f4f4f6;
+      --text-secondary: #a1a8b8;
+      --text-muted: #646c7d;
+      --accent: #6366f1;
+      --accent-hover: #5254e8;
+      --accent-soft: rgba(99, 102, 241, 0.14);
+      --accent-glow: rgba(99, 102, 241, 0.28);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.12);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-card: 0 24px 64px -16px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      color-scheme: dark;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(ellipse 75% 50% at 50% -15%, rgba(99, 102, 241, 0.16), transparent 70%),
+        radial-gradient(ellipse 45% 40% at 85% 95%, rgba(16, 185, 129, 0.07), transparent 70%);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 36px;
+      line-height: 1.5;
+    }
+
+    /* Main Container */
+    .booking-shell {
+      width: 100%;
+      max-width: 1020px;
+    }
+
+    /* Top Demo / Setup Banner */
+    .config-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--warning-soft);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      font-size: 0.8125rem;
+      color: #fcd34d;
+    }
+
+    .config-banner.visible {
+      display: flex;
+    }
+
+    .config-banner-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .config-banner code {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      color: #fef3c7;
+    }
+
+    .btn-banner {
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fef3c7;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-banner:hover {
+      background: rgba(245, 158, 11, 0.3);
+    }
+
+    /* Main Split Card */
+    .booking-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 860px) {
+      .booking-card {
+        grid-template-columns: 350px 1fr;
+        min-height: 580px;
+      }
+    }
+
+    /* Left Panel — Host & Session Info */
+    .host-panel {
+      padding: 28px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    @media (min-width: 860px) {
+      .host-panel {
+        padding: 32px 28px;
+        border-bottom: none;
+        border-right: 1px solid var(--border-subtle);
+      }
+    }
+
+    .host-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .host-avatar {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    .status-dot {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--success);
+      border: 2px solid var(--bg-card);
+    }
+
+    .host-name {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .host-role {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .session-title {
+      font-size: 1.375rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84375rem;
+      color: var(--text-secondary);
+    }
+
+    .meta-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .meta-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #a5b4fc;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid rgba(99, 102, 241, 0.25);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    .agenda-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .agenda-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .agenda-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.84375rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .agenda-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--success-soft);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .host-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Right Panel — Booking Flow */
+    .flow-panel {
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 860px) {
+      .flow-panel {
+        padding: 32px;
+      }
+    }
+
+    /* Stepper Bar */
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .step-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+    }
+
+    .step-pill .step-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .step-pill.active {
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .step-pill.active .step-num {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .step-pill.completed {
+      color: var(--success);
+    }
+
+    .step-pill.completed .step-num {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .demo-pill {
+      display: none;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--warning-soft);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .demo-pill.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Views */
+    .view-section {
+      display: none;
+      animation: fadeSlideIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Step 1 + 2 Split: Calendar + Slots */
+    .picker-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .picker-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 24px;
+      }
+    }
+
+    /* Calendar Widget */
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .calendar-month-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .calendar-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      background: var(--bg-elevated-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .calendar-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .calendar-weekdays span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 4px 0;
+    }
+
+    .calendar-weekdays span.sunday-col {
+      color: rgba(239, 68, 68, 0.55);
+    }
+
+    .calendar-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .cal-day {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .cal-day.available {
+      background: var(--bg-elevated);
+      border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .cal-day.available:hover {
+      background: var(--bg-elevated-hover);
+      border-color: var(--border-strong);
+    }
+
+    .cal-day.today::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .cal-day.selected {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #ffffff !important;
+      font-weight: 600;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
+    .cal-day.selected.today::after {
+      background: #ffffff;
+    }
+
+    .cal-day.disabled {
+      color: var(--text-muted);
+      opacity: 0.35;
+      cursor: not-allowed;
+      background: transparent;
+    }
+
+    .cal-day.empty {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .calendar-legend {
+      margin-top: 14px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Time Slots Column */
+    .slots-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 300px;
+    }
+
+    .slots-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .slots-date-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .slots-tz-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .slots-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      max-height: 330px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    @media (min-width: 640px) {
+      .slots-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .slots-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .slots-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+    }
+
+    .slot-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all var(--transition);
+    }
+
+    .slot-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #ffffff;
+    }
+
+    .slot-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      opacity: 0.85;
+    }
+
+    /* Loading Skeleton */
+    .skeleton-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .skeleton-item {
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(
+        90deg,
+        var(--bg-elevated) 25%,
+        rgba(255, 255, 255, 0.07) 50%,
+        var(--bg-elevated) 75%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite linear;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .slots-empty {
+      padding: 28px 16px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-strong);
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Step 3 — Details Form */
+    .selected-slot-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 20px;
+    }
+
+    .selected-slot-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .selected-slot-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-elevated-hover);
+      color: var(--text-primary);
+    }
+
+    .booking-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .form-label .req {
+      color: var(--accent);
+      margin-left: 2px;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.875rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .phone-row {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 8px;
+    }
+
+    .form-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .form-error-alert {
+      display: none;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      font-size: 0.8125rem;
+    }
+
+    .form-error-alert.visible {
+      display: block;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background var(--transition), transform var(--transition);
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Step 4 — Confirmation Screen */
+    .confirm-card {
+      text-align: center;
+      padding: 8px 0;
+    }
+
+    .confirm-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--success-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--success);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .confirm-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .confirm-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    .confirm-details {
+      text-align: left;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .confirm-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.84375rem;
+    }
+
+    .confirm-key {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .confirm-val {
+      color: var(--text-primary);
+      font-weight: 500;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .meet-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.28);
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .meet-link-text {
+      font-size: 0.8125rem;
+      color: #c7d2fe;
+      word-break: break-all;
+    }
+
+    .meet-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition);
+    }
+
+    .btn-sm-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-sm-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-sm-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-sm-secondary:hover {
+      background: var(--bg-elevated-hover);
+    }
+
+    .calendar-export-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .calendar-export-label {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    .calendar-export-label strong {
+      display: block;
+      color: var(--text-primary);
+      font-size: 0.84375rem;
+    }
+
+    .page-footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="booking-shell">
+    <!-- Shown automatically if APPS_SCRIPT_URL is still the placeholder -->
+    <div id="configBanner" class="config-banner" role="status">
+      <div class="config-banner-text">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span>
+          Backend not connected yet. Set <code>APPS_SCRIPT_URL</code> in <code>index.html</code> to enable live Google Calendar sync.
+        </span>
+      </div>
+      <button type="button" id="toggleDemoBtn" class="btn-banner">Preview Demo Slots</button>
+    </div>
+
+    <div class="booking-card">
+      <!-- LEFT PANEL: Host & Session Info -->
+      <aside class="host-panel">
+        <div class="host-header">
+          <div class="host-avatar" aria-hidden="true">
+            SR
+            <span class="status-dot" title="Available for bookings"></span>
+          </div>
+          <div>
+            <div class="host-name">Shivam Raghuvanshi</div>
+            <div class="host-role">CRM &amp; WhatsApp Automation Specialist</div>
+          </div>
+        </div>
+
+        <div>
+          <h1 class="session-title">1-on-1 CRM &amp; WhatsApp API Setup Call</h1>
+        </div>
+
+        <div class="meta-badges">
+          <div class="meta-item">
+            <span class="meta-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </span>
+            <span class="meta-badge-pill">30 Mins</span>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+              </svg>
+            </span>
+            <span>Google Meet (Auto-generated)</span>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </span>
+            <span>IST (Asia/Kolkata)</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div>
+          <div class="agenda-title">What we'll cover on this call</div>
+          <ul class="agenda-list">
+            <li>
+              <span class="agenda-check" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Official WhatsApp Business API onboarding &amp; Meta Cloud setup</span>
+            </li>
+            <li>
+              <span class="agenda-check" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>CRM lead capture, pipeline mapping &amp; instant assignment rules</span>
+            </li>
+            <li>
+              <span class="agenda-check" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Automated WhatsApp follow-ups, templates &amp; webhook flows</span>
+            </li>
+            <li>
+              <span class="agenda-check" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Tailored automation roadmap &amp; live Q&amp;A for your stack</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="host-footer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Mon – Sat &bull; 11:00 AM – 7:00 PM IST</span>
+        </div>
+      </aside>
+
+      <!-- RIGHT PANEL: Interactive Booking Flow -->
+      <section class="flow-panel" aria-live="polite">
+        <div class="stepper">
+          <div class="step-pills">
+            <div id="pillStep1" class="step-pill active">
+              <span class="step-num">1</span>
+              <span>Date &amp; Time</span>
+            </div>
+            <div id="pillStep2" class="step-pill">
+              <span class="step-num">2</span>
+              <span>Your Details</span>
+            </div>
+            <div id="pillStep3" class="step-pill">
+              <span class="step-num">3</span>
+              <span>Confirmed</span>
+            </div>
+          </div>
+          <span id="demoPill" class="demo-pill">Demo Preview</span>
+        </div>
+
+        <!-- VIEW 1: Step 1 (Date Picker) & Step 2 (Dynamic Time Slots) -->
+        <div id="viewDateTime" class="view-section active">
+          <div class="picker-grid">
+            <!-- Step 1: Calendar -->
+            <div>
+              <div class="calendar-header">
+                <h2 id="calendarMonthLabel" class="calendar-month-label">Month Year</h2>
+                <div class="calendar-nav">
+                  <button type="button" id="prevMonthBtn" class="icon-btn" aria-label="Previous month">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                  </button>
+                  <button type="button" id="nextMonthBtn" class="icon-btn" aria-label="Next month">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="calendar-weekdays" aria-hidden="true">
+                <span class="sunday-col">Sun</span>
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+              </div>
+
+              <div id="calendarDays" class="calendar-days" role="grid" aria-label="Select a booking date"></div>
+
+              <div class="calendar-legend">
+                <span>Mon–Sat open &bull; Sundays closed</span>
+                <span>All times in IST</span>
+              </div>
+            </div>
+
+            <!-- Step 2: Time Slots -->
+            <div class="slots-panel">
+              <div class="slots-header">
+                <div id="slotsDateLabel" class="slots-date-label">Select a date</div>
+                <span class="slots-tz-tag">IST</span>
+              </div>
+
+              <div id="slotsContainer">
+                <div class="slots-empty">
+                  <span>Pick an available date on the calendar to view open 30-minute slots.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 2: Step 3 (Client Details Form) -->
+        <div id="viewDetails" class="view-section">
+          <div class="selected-slot-bar">
+            <div class="selected-slot-info">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <div>
+                <div id="summaryDateTime">—</div>
+                <div class="selected-slot-sub">30 Mins &bull; Google Meet &bull; IST (Asia/Kolkata)</div>
+              </div>
+            </div>
+            <button type="button" id="changeSlotBtn" class="btn-ghost">Change time</button>
+          </div>
+
+          <form id="bookingForm" class="booking-form" novalidate>
+            <div class="form-group">
+              <label for="fullName" class="form-label">Full Name<span class="req">*</span></label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                class="form-input"
+                placeholder="e.g. Aarav Sharma"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="whatsappNumber" class="form-label">WhatsApp Number<span class="req">*</span></label>
+              <div class="phone-row">
+                <select id="countryCode" class="form-select" aria-label="Country code">
+                  <option value="+91" selected>+91 (IN)</option>
+                  <option value="+1">+1 (US/CA)</option>
+                  <option value="+44">+44 (UK)</option>
+                  <option value="+971">+971 (UAE)</option>
+                  <option value="+65">+65 (SG)</option>
+                  <option value="+61">+61 (AU)</option>
+                  <option value="+49">+49 (DE)</option>
+                </select>
+                <input
+                  type="tel"
+                  id="whatsappNumber"
+                  name="whatsappNumber"
+                  class="form-input"
+                  placeholder="98765 43210"
+                  autocomplete="tel-national"
+                  inputmode="tel"
+                  required
+                />
+              </div>
+              <span class="form-hint">Used for pre-call reminders &amp; WhatsApp setup context.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="emailAddress" class="form-label">Email Address<span class="req">*</span></label>
+              <input
+                type="email"
+                id="emailAddress"
+                name="emailAddress"
+                class="form-input"
+                placeholder="you@company.com"
+                autocomplete="email"
+                required
+              />
+              <span class="form-hint">Your Google Calendar invite &amp; Google Meet link will be sent here.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="callPurpose" class="form-label">Call Purpose / Topic<span class="req">*</span></label>
+              <select id="callPurpose" name="callPurpose" class="form-select" required>
+                <option value="WhatsApp API Connection">WhatsApp API Connection</option>
+                <option value="CRM Integration">CRM Integration</option>
+                <option value="Workflow Setup">Workflow Setup</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div id="customPurposeGroup" class="form-group" style="display: none;">
+              <label for="customPurpose" class="form-label">Briefly describe your topic<span class="req">*</span></label>
+              <input
+                type="text"
+                id="customPurpose"
+                class="form-input"
+                placeholder="e.g. HubSpot + WhatsApp Cloud API lead sync"
+                maxlength="140"
+              />
+            </div>
+
+            <div id="formErrorAlert" class="form-error-alert" role="alert"></div>
+
+            <div class="form-actions">
+              <button type="submit" id="submitBookingBtn" class="btn-primary">
+                <span>Confirm Booking</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- VIEW 3: Step 4 (Confirmation Screen) -->
+        <div id="viewConfirm" class="view-section">
+          <div class="confirm-card">
+            <div class="confirm-badge" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h2 class="confirm-title">Your call is confirmed!</h2>
+            <p class="confirm-subtitle">
+              A Google Calendar invitation has been sent to <strong id="confirmEmailText"></strong>.
+            </p>
+
+            <div id="meetBox" class="meet-box">
+              <div>
+                <div style="font-size: 0.75rem; font-weight: 600; color: #a5b4fc; margin-bottom: 2px;">
+                  Google Meet Link
+                </div>
+                <div id="meetLinkDisplay" class="meet-link-text">Generating link...</div>
+              </div>
+              <div class="meet-actions">
+                <a id="joinMeetBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-sm btn-sm-primary">
+                  Join Meet
+                </a>
+                <button type="button" id="copyMeetBtn" class="btn-sm btn-sm-secondary">Copy</button>
+              </div>
+            </div>
+
+            <div class="confirm-details">
+              <div class="confirm-row">
+                <span class="confirm-key">Session</span>
+                <span class="confirm-val">1-on-1 CRM &amp; WhatsApp API Setup Call</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-key">Host</span>
+                <span class="confirm-val">Shivam Raghuvanshi</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-key">Date &amp; Time</span>
+                <span id="confirmWhen" class="confirm-val">—</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-key">Attendee</span>
+                <span id="confirmName" class="confirm-val">—</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-key">WhatsApp</span>
+                <span id="confirmWhatsapp" class="confirm-val">—</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-key">Topic</span>
+                <span id="confirmPurpose" class="confirm-val">—</span>
+              </div>
+            </div>
+
+            <div class="calendar-export-row">
+              <div class="calendar-export-label">
+                <strong>Add to Calendar</strong>
+                <span>Save this 30-min IST meeting directly</span>
+              </div>
+              <div class="meet-actions">
+                <a id="addToGcalBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-sm btn-sm-secondary">
+                  Google Calendar
+                </a>
+                <button type="button" id="downloadIcsBtn" class="btn-sm btn-sm-secondary">
+                  Download .ics
+                </button>
+              </div>
+            </div>
+
+            <button type="button" id="bookAnotherBtn" class="btn-ghost">
+              Book Another Appointment
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="page-footer">
+      Powered by Google Calendar &amp; Google Apps Script &bull; Serverless Scheduling
+    </footer>
+  </main>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwtOIIQQY2MzAZr9yVXal1fbWlU6HqY7I3m57xg_VeLMZMC2lMGRJYVtD8s_MLYQPKqpw/exec";
+
+    (function () {
+      const IST_TIMEZONE = "Asia/Kolkata";
+      const MONTH_NAMES = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+      const WEEKDAY_NAMES = [
+        "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
+      ];
+
+      // Application state
+      const state = {
+        todayIstStr: getTodayIstDateString(),
+        viewYear: 0,
+        viewMonth: 0, // 0-indexed
+        selectedDate: null, // "YYYY-MM-DD"
+        selectedTime: null, // "HH:mm"
+        availableSlots: [],
+        demoMode: false,
+        lastBooking: null
+      };
+
+      // Initialize view month from today in IST
+      const [initYear, initMonth] = state.todayIstStr.split("-").map(Number);
+      state.viewYear = initYear;
+      state.viewMonth = initMonth - 1;
+
+      // DOM elements
+      const configBanner = document.getElementById("configBanner");
+      const toggleDemoBtn = document.getElementById("toggleDemoBtn");
+      const demoPill = document.getElementById("demoPill");
+
+      const pillStep1 = document.getElementById("pillStep1");
+      const pillStep2 = document.getElementById("pillStep2");
+      const pillStep3 = document.getElementById("pillStep3");
+
+      const viewDateTime = document.getElementById("viewDateTime");
+      const viewDetails = document.getElementById("viewDetails");
+      const viewConfirm = document.getElementById("viewConfirm");
+
+      const calendarMonthLabel = document.getElementById("calendarMonthLabel");
+      const prevMonthBtn = document.getElementById("prevMonthBtn");
+      const nextMonthBtn = document.getElementById("nextMonthBtn");
+      const calendarDaysEl = document.getElementById("calendarDays");
+
+      const slotsDateLabel = document.getElementById("slotsDateLabel");
+      const slotsContainer = document.getElementById("slotsContainer");
+
+      const summaryDateTime = document.getElementById("summaryDateTime");
+      const changeSlotBtn = document.getElementById("changeSlotBtn");
+      const bookingForm = document.getElementById("bookingForm");
+      const fullNameInput = document.getElementById("fullName");
+      const countryCodeSelect = document.getElementById("countryCode");
+      const whatsappInput = document.getElementById("whatsappNumber");
+      const emailInput = document.getElementById("emailAddress");
+      const callPurposeSelect = document.getElementById("callPurpose");
+      const customPurposeGroup = document.getElementById("customPurposeGroup");
+      const customPurposeInput = document.getElementById("customPurpose");
+      const formErrorAlert = document.getElementById("formErrorAlert");
+      const submitBookingBtn = document.getElementById("submitBookingBtn");
+
+      const confirmEmailText = document.getElementById("confirmEmailText");
+      const meetBox = document.getElementById("meetBox");
+      const meetLinkDisplay = document.getElementById("meetLinkDisplay");
+      const joinMeetBtn = document.getElementById("joinMeetBtn");
+      const copyMeetBtn = document.getElementById("copyMeetBtn");
+      const confirmWhen = document.getElementById("confirmWhen");
+      const confirmName = document.getElementById("confirmName");
+      const confirmWhatsapp = document.getElementById("confirmWhatsapp");
+      const confirmPurpose = document.getElementById("confirmPurpose");
+      const addToGcalBtn = document.getElementById("addToGcalBtn");
+      const downloadIcsBtn = document.getElementById("downloadIcsBtn");
+      const bookAnotherBtn = document.getElementById("bookAnotherBtn");
+
+      function isBackendConfigured() {
+        return (
+          typeof APPS_SCRIPT_URL === "string" &&
+          APPS_SCRIPT_URL.trim() !== "" &&
+          APPS_SCRIPT_URL.indexOf("YOUR_GOOGLE_APPS_SCRIPT") === -1 &&
+          APPS_SCRIPT_URL.startsWith("https://")
+        );
+      }
+
+      function getTodayIstDateString() {
+        // en-CA outputs YYYY-MM-DD reliably
+        return new Intl.DateTimeFormat("en-CA", {
+          timeZone: IST_TIMEZONE,
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).format(new Date());
+      }
+
+      function getCurrentIstMinutes() {
+        const parts = new Intl.DateTimeFormat("en-GB", {
+          timeZone: IST_TIMEZONE,
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).formatToParts(new Date());
+        const hour = Number(parts.find((p) => p.type === "hour").value);
+        const minute = Number(parts.find((p) => p.type === "minute").value);
+        return hour * 60 + minute;
+      }
+
+      function pad2(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function formatDateStr(year, month0, day) {
+        return year + "-" + pad2(month0 + 1) + "-" + pad2(day);
+      }
+
+      function formatReadableDate(dateStr) {
+        const [y, m, d] = dateStr.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+        return WEEKDAY_NAMES[dt.getUTCDay()] + ", " + d + " " + MONTH_NAMES[m - 1] + " " + y;
+      }
+
+      function formatTime12h(time24) {
+        const [hStr, mStr] = time24.split(":");
+        let h = Number(hStr);
+        const period = h >= 12 ? "PM" : "AM";
+        if (h === 0) h = 12;
+        else if (h > 12) h -= 12;
+        return h + ":" + mStr + " " + period;
+      }
+
+      function setActiveStep(step) {
+        viewDateTime.classList.toggle("active", step === 1);
+        viewDetails.classList.toggle("active", step === 2);
+        viewConfirm.classList.toggle("active", step === 3);
+
+        pillStep1.className = "step-pill" + (step === 1 ? " active" : " completed");
+        pillStep2.className = "step-pill" + (step === 2 ? " active" : step > 2 ? " completed" : "");
+        pillStep3.className = "step-pill" + (step === 3 ? " active" : "");
+      }
+
+      function renderCalendar() {
+        const year = state.viewYear;
+        const month = state.viewMonth;
+        calendarMonthLabel.textContent = MONTH_NAMES[month] + " " + year;
+
+        const [todayY, todayM] = state.todayIstStr.split("-").map(Number);
+        const isCurrentMonth = year === todayY && month === todayM - 1;
+        prevMonthBtn.disabled = isCurrentMonth;
+
+        calendarDaysEl.innerHTML = "";
+
+        const firstDayOfWeek = new Date(Date.UTC(year, month, 1)).getUTCDay();
+        const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+
+        for (let i = 0; i < firstDayOfWeek; i++) {
+          const emptyCell = document.createElement("div");
+          emptyCell.className = "cal-day empty";
+          calendarDaysEl.appendChild(emptyCell);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dateStr = formatDateStr(year, month, day);
+          const dayOfWeek = new Date(Date.UTC(year, month, day)).getUTCDay();
+          const isSunday = dayOfWeek === 0;
+          const isPast = dateStr < state.todayIstStr;
+          const isDisabled = isSunday || isPast;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = String(day);
+          btn.className = "cal-day";
+
+          if (dateStr === state.todayIstStr) {
+            btn.classList.add("today");
+          }
+
+          if (isDisabled) {
+            btn.classList.add("disabled");
+            btn.disabled = true;
+            btn.setAttribute(
+              "aria-label",
+              formatReadableDate(dateStr) + (isSunday ? " (Closed on Sundays)" : " (Unavailable)")
+            );
+          } else {
+            btn.classList.add("available");
+            if (state.selectedDate === dateStr) {
+              btn.classList.add("selected");
+            }
+            btn.setAttribute("aria-label", "Select " + formatReadableDate(dateStr));
+            btn.addEventListener("click", function () {
+              selectDate(dateStr);
+            });
+          }
+
+          calendarDaysEl.appendChild(btn);
+        }
+      }
+
+      function findFirstAvailableDate() {
+        const [y, m, d] = state.todayIstStr.split("-").map(Number);
+        for (let offset = 0; offset < 14; offset++) {
+          const dt = new Date(Date.UTC(y, m - 1, d + offset, 12, 0, 0));
+          if (dt.getUTCDay() !== 0) {
+            return formatDateStr(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate());
+          }
+        }
+        return state.todayIstStr;
+      }
+
+      async function selectDate(dateStr) {
+        state.selectedDate = dateStr;
+        state.selectedTime = null;
+        renderCalendar();
+        slotsDateLabel.textContent = formatReadableDate(dateStr);
+        await fetchSlotsForDate(dateStr);
+      }
+
+      function renderSlotsSkeleton() {
+        let html = '<div class="skeleton-list" aria-label="Loading available time slots">';
+        for (let i = 0; i < 6; i++) {
+          html += '<div class="skeleton-item"></div>';
+        }
+        html += "</div>";
+        slotsContainer.innerHTML = html;
+      }
+
+      function generateDemoSlots(dateStr) {
+        const all = [];
+        const isToday = dateStr === getTodayIstDateString();
+        const nowMins = getCurrentIstMinutes();
+        for (let mins = 11 * 60; mins + 30 <= 19 * 60; mins += 30) {
+          if (isToday && mins <= nowMins) continue;
+          // Simulate a couple of realistic busy slots in demo mode
+          if (mins === 12 * 60 + 30 || mins === 16 * 60) continue;
+          all.push(pad2(Math.floor(mins / 60)) + ":" + pad2(mins % 60));
+        }
+        return all;
+      }
+
+      async function fetchSlotsForDate(dateStr) {
+        renderSlotsSkeleton();
+
+        if (!isBackendConfigured()) {
+          if (state.demoMode) {
+            await new Promise((r) => setTimeout(r, 320));
+            renderAvailableSlots(generateDemoSlots(dateStr));
+            return;
+          }
+          slotsContainer.innerHTML =
+            '<div class="slots-empty">' +
+            "<span>Configure <code>APPS_SCRIPT_URL</code> in <code>index.html</code> to load live calendar slots.</span>" +
+            '<button type="button" class="btn-banner" id="inlineDemoBtn">Preview Demo Slots</button>' +
+            "</div>";
+          const inlineBtn = document.getElementById("inlineDemoBtn");
+          if (inlineBtn) {
+            inlineBtn.addEventListener("click", function () {
+              enableDemoMode();
+            });
+          }
+          return;
+        }
+
+        try {
+          const url = APPS_SCRIPT_URL + (APPS_SCRIPT_URL.includes("?") ? "&" : "?") + "date=" + encodeURIComponent(dateStr);
+          const response = await fetch(url, { method: "GET", redirect: "follow" });
+          if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+          }
+          const data = await response.json();
+
+          if (data && data.status === "error") {
+            throw new Error(data.message || "Unable to fetch slots.");
+          }
+
+          const slots = Array.isArray(data) ? data : (Array.isArray(data.slots) ? data.slots : []);
+          state.availableSlots = slots;
+          renderAvailableSlots(slots);
+        } catch (err) {
+          slotsContainer.innerHTML =
+            '<div class="slots-empty">' +
+            "<span>Could not load availability (" + escapeHtml(err.message || "Network error") + ").</span>" +
+            '<button type="button" class="btn-ghost" id="retrySlotsBtn">Try again</button>' +
+            "</div>";
+          const retryBtn = document.getElementById("retrySlotsBtn");
+          if (retryBtn) {
+            retryBtn.addEventListener("click", function () {
+              fetchSlotsForDate(dateStr);
+            });
+          }
+        }
+      }
+
+      function renderAvailableSlots(slots) {
+        if (!slots || slots.length === 0) {
+          slotsContainer.innerHTML =
+            '<div class="slots-empty">' +
+            "<span>No open 30-minute slots left on this day. Please pick another date.</span>" +
+            "</div>";
+          return;
+        }
+
+        const list = document.createElement("div");
+        list.className = "slots-list";
+
+        slots.forEach(function (time24) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "slot-btn";
+          btn.innerHTML =
+            "<span>" + escapeHtml(formatTime12h(time24)) + "</span>" +
+            '<span class="slot-dot" aria-hidden="true"></span>';
+          btn.addEventListener("click", function () {
+            selectTimeSlot(time24);
+          });
+          list.appendChild(btn);
+        });
+
+        slotsContainer.innerHTML = "";
+        slotsContainer.appendChild(list);
+      }
+
+      function selectTimeSlot(time24) {
+        state.selectedTime = time24;
+        summaryDateTime.textContent =
+          formatReadableDate(state.selectedDate) + " at " + formatTime12h(time24) + " IST";
+        hideFormError();
+        setActiveStep(2);
+        setTimeout(function () {
+          fullNameInput.focus();
+        }, 120);
+      }
+
+      function showFormError(msg) {
+        formErrorAlert.textContent = msg;
+        formErrorAlert.classList.add("visible");
+      }
+
+      function hideFormError() {
+        formErrorAlert.textContent = "";
+        formErrorAlert.classList.remove("visible");
+      }
+
+      function setSubmitting(loading) {
+        submitBookingBtn.disabled = loading;
+        submitBookingBtn.innerHTML = loading
+          ? '<span class="spinner" aria-hidden="true"></span><span>Scheduling Call...</span>'
+          : "<span>Confirm Booking</span>";
+      }
+
+      async function handleBookingSubmit(event) {
+        event.preventDefault();
+        hideFormError();
+
+        const name = fullNameInput.value.trim();
+        const rawDigits = whatsappInput.value.replace(/[^\d]/g, "");
+        const countryCode = countryCodeSelect.value;
+        const whatsapp = countryCode + rawDigits;
+        const email = emailInput.value.trim();
+        const selectedPurpose = callPurposeSelect.value;
+        const customPurpose = customPurposeInput.value.trim();
+        const purpose = selectedPurpose === "Other" && customPurpose
+          ? "Other: " + customPurpose
+          : selectedPurpose;
+
+        if (!name) {
+          showFormError("Please enter your full name.");
+          fullNameInput.focus();
+          return;
+        }
+        if (rawDigits.length < 7 || rawDigits.length > 14) {
+          showFormError("Please enter a valid WhatsApp phone number.");
+          whatsappInput.focus();
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showFormError("Please enter a valid email address for your Google Calendar invite.");
+          emailInput.focus();
+          return;
+        }
+        if (selectedPurpose === "Other" && !customPurpose) {
+          showFormError("Please briefly describe your call topic.");
+          customPurposeInput.focus();
+          return;
+        }
+
+        const payload = {
+          name: name,
+          whatsapp: whatsapp,
+          email: email,
+          purpose: purpose,
+          date: state.selectedDate,
+          time: state.selectedTime
+        };
+
+        setSubmitting(true);
+
+        try {
+          let result;
+
+          if (!isBackendConfigured() && state.demoMode) {
+            await new Promise((r) => setTimeout(r, 700));
+            result = {
+              status: "success",
+              eventId: "demo_" + Date.now(),
+              meetLink: "https://meet.google.com/demo-call-preview"
+            };
+          } else {
+            // Use text/plain to avoid CORS OPTIONS preflight against Google Apps Script
+            const response = await fetch(APPS_SCRIPT_URL, {
+              method: "POST",
+              headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+              },
+              body: JSON.stringify(payload),
+              redirect: "follow"
+            });
+
+            if (!response.ok) {
+              throw new Error("Server returned HTTP " + response.status);
+            }
+
+            result = await response.json();
+          }
+
+          if (!result || result.status !== "success") {
+            const errMsg = (result && result.message) ? result.message : "Booking could not be completed.";
+            showFormError(errMsg);
+            if (result && result.code === "SLOT_UNAVAILABLE") {
+              fetchSlotsForDate(state.selectedDate);
+            }
+            return;
+          }
+
+          showConfirmationScreen(payload, result);
+        } catch (err) {
+          showFormError("Unable to submit booking: " + (err.message || "Network error. Please try again."));
+        } finally {
+          setSubmitting(false);
+        }
+      }
+
+      function showConfirmationScreen(payload, result) {
+        const meetLink = result.meetLink || "";
+        const whenText = formatReadableDate(payload.date) + " • " + formatTime12h(payload.time) + " IST";
+
+        state.lastBooking = {
+          ...payload,
+          meetLink: meetLink,
+          eventId: result.eventId || ""
+        };
+
+        confirmEmailText.textContent = payload.email;
+        confirmWhen.textContent = whenText;
+        confirmName.textContent = payload.name;
+        confirmWhatsapp.textContent = payload.whatsapp;
+        confirmPurpose.textContent = payload.purpose;
+
+        if (meetLink) {
+          meetBox.style.display = "flex";
+          meetLinkDisplay.textContent = meetLink;
+          joinMeetBtn.href = meetLink;
+          joinMeetBtn.style.display = "inline-flex";
+          copyMeetBtn.style.display = "inline-flex";
+        } else {
+          meetBox.style.display = "flex";
+          meetLinkDisplay.textContent = "Included in your Google Calendar email invite.";
+          joinMeetBtn.style.display = "none";
+          copyMeetBtn.style.display = "none";
+        }
+
+        addToGcalBtn.href = buildGoogleCalendarUrl(state.lastBooking);
+        setActiveStep(3);
+      }
+
+      function buildGoogleCalendarUrl(booking) {
+        const startIst = new Date(booking.date + "T" + booking.time + ":00+05:30");
+        const endIst = new Date(startIst.getTime() + 30 * 60 * 1000);
+        const fmt = function (d) {
+          return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+        };
+        const details = [
+          "1-on-1 CRM & WhatsApp API Setup Call with Shivam Raghuvanshi",
+          "Topic: " + booking.purpose,
+          "WhatsApp: " + booking.whatsapp,
+          booking.meetLink ? ("Google Meet: " + booking.meetLink) : ""
+        ].filter(Boolean).join("\n");
+
+        const params = new URLSearchParams({
+          action: "TEMPLATE",
+          text: "1-on-1 CRM & WhatsApp API Setup Call — Shivam Raghuvanshi",
+          dates: fmt(startIst) + "/" + fmt(endIst),
+          details: details,
+          location: booking.meetLink || "Google Meet"
+        });
+        return "https://calendar.google.com/calendar/render?" + params.toString();
+      }
+
+      function downloadIcsFile(booking) {
+        const startIst = new Date(booking.date + "T" + booking.time + ":00+05:30");
+        const endIst = new Date(startIst.getTime() + 30 * 60 * 1000);
+        const fmt = function (d) {
+          return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+        };
+        const lines = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Shivam Raghuvanshi//Serverless Booking//EN",
+          "BEGIN:VEVENT",
+          "UID:" + (booking.eventId || Date.now()) + "@booking.local",
+          "DTSTAMP:" + fmt(new Date()),
+          "DTSTART:" + fmt(startIst),
+          "DTEND:" + fmt(endIst),
+          "SUMMARY:1-on-1 CRM & WhatsApp API Setup Call — Shivam Raghuvanshi",
+          "DESCRIPTION:Topic: " + booking.purpose + "\\nWhatsApp: " + booking.whatsapp + (booking.meetLink ? "\\nMeet: " + booking.meetLink : ""),
+          "LOCATION:" + (booking.meetLink || "Google Meet"),
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ];
+        const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "setup-call-" + booking.date + ".ics";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function enableDemoMode() {
+        state.demoMode = !state.demoMode;
+        demoPill.classList.toggle("visible", state.demoMode);
+        toggleDemoBtn.textContent = state.demoMode ? "Exit Demo Mode" : "Preview Demo Slots";
+        if (state.selectedDate) {
+          fetchSlotsForDate(state.selectedDate);
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Event Listeners
+      prevMonthBtn.addEventListener("click", function () {
+        if (state.viewMonth === 0) {
+          state.viewMonth = 11;
+          state.viewYear -= 1;
+        } else {
+          state.viewMonth -= 1;
+        }
+        renderCalendar();
+      });
+
+      nextMonthBtn.addEventListener("click", function () {
+        if (state.viewMonth === 11) {
+          state.viewMonth = 0;
+          state.viewYear += 1;
+        } else {
+          state.viewMonth += 1;
+        }
+        renderCalendar();
+      });
+
+      changeSlotBtn.addEventListener("click", function () {
+        setActiveStep(1);
+      });
+
+      callPurposeSelect.addEventListener("change", function () {
+        const isOther = callPurposeSelect.value === "Other";
+        customPurposeGroup.style.display = isOther ? "flex" : "none";
+        if (!isOther) {
+          customPurposeInput.value = "";
+        }
+      });
+
+      bookingForm.addEventListener("submit", handleBookingSubmit);
+
+      copyMeetBtn.addEventListener("click", async function () {
+        if (!state.lastBooking || !state.lastBooking.meetLink) return;
+        try {
+          await navigator.clipboard.writeText(state.lastBooking.meetLink);
+          copyMeetBtn.textContent = "Copied!";
+          setTimeout(function () {
+            copyMeetBtn.textContent = "Copy";
+          }, 1800);
+        } catch (_) {
+          copyMeetBtn.textContent = "Copy failed";
+        }
+      });
+
+      downloadIcsBtn.addEventListener("click", function () {
+        if (state.lastBooking) {
+          downloadIcsFile(state.lastBooking);
+        }
+      });
+
+      bookAnotherBtn.addEventListener("click", function () {
+        bookingForm.reset();
+        customPurposeGroup.style.display = "none";
+        setActiveStep(1);
+        if (state.selectedDate) {
+          fetchSlotsForDate(state.selectedDate);
+        }
+      });
+
+      toggleDemoBtn.addEventListener("click", enableDemoMode);
+
+      // Initial boot
+      if (!isBackendConfigured()) {
+        configBanner.classList.add("visible");
+      }
+
+      const initialDate = findFirstAvailableDate();
+      const [initialY, initialM] = initialDate.split("-").map(Number);
+      state.viewYear = initialY;
+      state.viewMonth = initialM - 1;
+      selectDate(initialDate);
+    })();
+  </script>
+</body>
+</html>
