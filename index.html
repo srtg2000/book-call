@@ -110,7 +110,7 @@
 
     @media (min-width: 860px) {
       .booking-card {
-        grid-template-columns: 340px 1fr;
+        grid-template-columns: 340px minmax(0, 1fr);
         min-height: 600px;
       }
     }
@@ -294,6 +294,8 @@
       display: flex;
       flex-direction: column;
       position: relative;
+      min-width: 0;
+      max-width: 100%;
     }
 
     @media (min-width: 640px) {
@@ -381,6 +383,8 @@
     .step-view {
       display: none;
       animation: stepEnter 240ms var(--ease);
+      min-width: 0;
+      max-width: 100%;
     }
 
     .step-view.active {
@@ -443,6 +447,23 @@
       color: #fecaca;
     }
 
+    .auto-advance-note {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(34, 211, 238, 0.09);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      color: #cffafe;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+    }
+
+    .auto-advance-note.visible {
+      display: flex;
+    }
+
     /* Section Titles */
     .section-label {
       font-size: 0.8125rem;
@@ -459,6 +480,8 @@
     .date-strip-wrap {
       position: relative;
       margin-bottom: 20px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .date-strip {
@@ -558,8 +581,11 @@
     }
 
     /* Time Slots Area */
-    .slots-area {
+    .slots-area,
+    #slotsArea {
       min-height: 220px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .slot-group {
@@ -691,6 +717,9 @@
     }
 
     .empty-state-card {
+      width: 100%;
+      max-width: 100%;
+      overflow-wrap: anywhere;
       padding: 26px 18px;
       border-radius: var(--radius-lg);
       border: 1px dashed var(--border-strong);
@@ -702,6 +731,19 @@
       gap: 12px;
       color: var(--text-secondary);
       font-size: 0.875rem;
+    }
+
+    .empty-state-card .btn {
+      max-width: 100%;
+      white-space: normal;
+      word-break: break-word;
+      line-height: 1.35;
+    }
+
+    @media (max-width: 480px) {
+      .empty-state-card .btn {
+        width: 100%;
+      }
     }
 
     /* Buttons */
@@ -1256,6 +1298,8 @@
             <span style="font-weight:500;color:var(--text-muted);font-size:0.75rem;">30-min call</span>
           </div>
 
+          <div id="autoAdvanceNote" class="auto-advance-note" role="status" aria-live="polite"></div>
+
           <div id="slotsArea" class="slots-area" aria-live="polite" aria-busy="false"></div>
 
           <div id="localTimePreview" class="local-time-preview" aria-live="polite"></div>
@@ -1492,6 +1536,7 @@
       const slotConflictText = document.getElementById("slotConflictText");
       const dateStrip = document.getElementById("dateStrip");
       const slotsHeading = document.getElementById("slotsHeading");
+      const autoAdvanceNote = document.getElementById("autoAdvanceNote");
       const slotsArea = document.getElementById("slotsArea");
       const localTimePreview = document.getElementById("localTimePreview");
 
@@ -1771,9 +1816,22 @@
         slotsArea.innerHTML = html;
       }
 
-      async function selectDate(dateStr, forceRefresh) {
+      function showAutoAdvanceNote(msg) {
+        autoAdvanceNote.textContent = msg;
+        autoAdvanceNote.classList.add("visible");
+      }
+
+      function hideAutoAdvanceNote() {
+        autoAdvanceNote.textContent = "";
+        autoAdvanceNote.classList.remove("visible");
+      }
+
+      async function selectDate(dateStr, forceRefresh, preserveAutoNote) {
         state.selectedDate = dateStr;
         state.selectedTime = null;
+        if (!preserveAutoNote) {
+          hideAutoAdvanceNote();
+        }
         localTimePreview.classList.remove("visible");
         localTimePreview.textContent = "";
         renderDateStrip();
@@ -2390,10 +2448,54 @@
         selectDate(state.selectedDate, true);
       });
 
-      // Boot
-      buildDateList();
-      const firstOpenDay = state.dateList.find(function (d) { return !d.isSunday; }) || state.dateList[0];
-      selectDate(firstOpenDay.dateStr, true);
+      // Boot: scan open working days sequentially so if Today has 0 slots left,
+      // we auto-select the next available day with a helpful notice.
+      async function initBookingFlow() {
+        buildDateList();
+        const openDays = state.dateList.filter(function (d) { return !d.isSunday; });
+        const todayItem = state.dateList[0];
+
+        if (openDays.length === 0) {
+          renderDateStrip();
+          return;
+        }
+
+        // Render initial strip & loading skeleton immediately
+        state.selectedDate = openDays[0].dateStr;
+        renderDateStrip();
+        slotsHeading.textContent = "Available times — " + (openDays[0].index === 0 ? "Today" : "Tomorrow");
+        renderSlotsSkeleton();
+
+        const token = ++state.fetchToken;
+
+        for (let i = 0; i < openDays.length; i++) {
+          const cand = openDays[i];
+          try {
+            const slots = await fetchSlotsApi(cand.dateStr);
+            if (token !== state.fetchToken) return;
+
+            if (slots.length > 0) {
+              const todayWasSkipped = todayItem && !todayItem.isSunday && cand.dateStr !== todayItem.dateStr;
+              if (todayWasSkipped) {
+                showAutoAdvanceNote("No slots left for today \u2014 showing the next available day.");
+              } else {
+                hideAutoAdvanceNote();
+              }
+              await selectDate(cand.dateStr, false, todayWasSkipped);
+              return;
+            }
+          } catch (_) {
+            if (token !== state.fetchToken) return;
+            await selectDate(cand.dateStr, true, false);
+            return;
+          }
+        }
+
+        // If all checked days have 0 slots, show the first open day's empty state
+        await selectDate(openDays[0].dateStr, false, false);
+      }
+
+      initBookingFlow();
     })();
   </script>
 </body>
