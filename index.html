@@ -24,6 +24,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://script.google.com" crossorigin />
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
     rel="stylesheet" />
@@ -124,6 +126,7 @@
         opacity: 0.45;
         background-position: 0 0;
       }
+
       100% {
         opacity: 0.78;
         background-position: 12px 12px;
@@ -138,12 +141,10 @@
       z-index: 0;
       opacity: 0;
       transition: opacity 300ms ease;
-      background: radial-gradient(
-        460px circle at var(--mx, 50%) var(--my, 35%),
-        rgba(99, 102, 241, 0.13),
-        rgba(34, 211, 238, 0.06) 35%,
-        transparent 70%
-      );
+      background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 35%),
+          rgba(99, 102, 241, 0.13),
+          rgba(34, 211, 238, 0.06) 35%,
+          transparent 70%);
     }
 
     .cursor-spotlight.active {
@@ -176,12 +177,10 @@
       inset: 0;
       border-radius: inherit;
       padding: 1px;
-      background: linear-gradient(
-        135deg,
-        rgba(99, 102, 241, 0.48),
-        rgba(34, 211, 238, 0.28) 45%,
-        rgba(255, 255, 255, 0.08) 100%
-      );
+      background: linear-gradient(135deg,
+          rgba(99, 102, 241, 0.48),
+          rgba(34, 211, 238, 0.28) 45%,
+          rgba(255, 255, 255, 0.08) 100%);
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -233,6 +232,7 @@
     }
 
     @media (min-width: 640px) {
+
       .host-avatar-img,
       .host-avatar {
         width: 72px;
@@ -657,8 +657,15 @@
     }
 
     @keyframes triggerTravel {
-      0% { left: -30%; opacity: 1; }
-      100% { left: 105%; opacity: 0.2; }
+      0% {
+        left: -30%;
+        opacity: 1;
+      }
+
+      100% {
+        left: 105%;
+        opacity: 0.2;
+      }
     }
 
     .sr-only {
@@ -690,6 +697,7 @@
         opacity: 0;
         transform: translateY(8px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -964,8 +972,15 @@
     }
 
     @keyframes slotRipple {
-      0% { transform: scale(0.92); opacity: 0.9; }
-      100% { transform: scale(1.16); opacity: 0; }
+      0% {
+        transform: scale(0.92);
+        opacity: 0.9;
+      }
+
+      100% {
+        transform: scale(1.16);
+        opacity: 0;
+      }
     }
 
     .slot-local-sub {
@@ -1011,19 +1026,22 @@
     .skeleton-box {
       height: 46px;
       border-radius: var(--radius-sm);
-      background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.04) 25%,
-        rgba(255, 255, 255, 0.1) 50%,
-        rgba(255, 255, 255, 0.04) 75%
-      );
+      background: linear-gradient(90deg,
+          rgba(255, 255, 255, 0.04) 25%,
+          rgba(255, 255, 255, 0.1) 50%,
+          rgba(255, 255, 255, 0.04) 75%);
       background-size: 200% 100%;
       animation: shimmer 1.25s infinite linear;
     }
 
     @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
+      0% {
+        background-position: 200% 0;
+      }
+
+      100% {
+        background-position: -200% 0;
+      }
     }
 
     .empty-state-card {
@@ -1338,7 +1356,9 @@
     }
 
     @keyframes spin {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     /* Step 3: Workflow Executed Terminal Card */
@@ -1380,9 +1400,20 @@
       border-radius: 50%;
     }
 
-    .t-dot.red { background: #ef4444; opacity: 0.75; }
-    .t-dot.yellow { background: #f59e0b; opacity: 0.75; }
-    .t-dot.green { background: #10b981; opacity: 0.9; }
+    .t-dot.red {
+      background: #ef4444;
+      opacity: 0.75;
+    }
+
+    .t-dot.yellow {
+      background: #f59e0b;
+      opacity: 0.75;
+    }
+
+    .t-dot.green {
+      background: #10b981;
+      opacity: 0.9;
+    }
 
     .terminal-title {
       color: var(--text-secondary);
@@ -1526,15 +1557,20 @@
 
     /* Respect Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
+
       .bg-dot-grid,
       .wf-pulse-dot {
         animation: none !important;
       }
+
       .wf-pulse-dot,
       .cursor-spotlight {
         display: none !important;
       }
-      *, *::before, *::after {
+
+      *,
+      *::before,
+      *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
@@ -1629,7 +1665,8 @@
 
             <!-- Node 1: WhatsApp -->
             <rect x="4" y="10" width="88" height="38" rx="10" class="wf-node-box" />
-            <path d="M 19 23.5 a 5.8 5.8 0 0 1 9.2 4.6 c 0 3.2 -2.6 5.8 -5.8 5.8 a 5.8 5.8 0 0 1 -3 -.8 l -2 .6 l .6 -1.9 a 5.8 5.8 0 0 1 -1 -3.2 c 0 -1.9 .8 -3.7 2 -5.1 z"
+            <path
+              d="M 19 23.5 a 5.8 5.8 0 0 1 9.2 4.6 c 0 3.2 -2.6 5.8 -5.8 5.8 a 5.8 5.8 0 0 1 -3 -.8 l -2 .6 l .6 -1.9 a 5.8 5.8 0 0 1 -1 -3.2 c 0 -1.9 .8 -3.7 2 -5.1 z"
               fill="none" stroke="#34d399" stroke-width="1.4" />
             <text x="58" y="32.5" class="wf-node-label">WhatsApp</text>
 
@@ -1641,7 +1678,8 @@
 
             <!-- Node 3: Razorpay -->
             <rect x="140" y="10" width="88" height="38" rx="10" class="wf-node-box" />
-            <polygon points="155,23 150,30 154.5,30 153.5,35 159,28 154.5,28" fill="none" stroke="#22d3ee" stroke-width="1.4" />
+            <polygon points="155,23 150,30 154.5,30 153.5,35 159,28 154.5,28" fill="none" stroke="#22d3ee"
+              stroke-width="1.4" />
             <text x="192" y="32.5" class="wf-node-label">Razorpay</text>
 
             <!-- Node 4: Email -->
@@ -1722,10 +1760,12 @@
         <div class="wf-stepper" role="list" aria-label="Booking workflow stages">
           <div id="badgeStep1" class="wf-step-node active" role="listitem" aria-current="step">
             <span class="wf-step-icon" aria-hidden="true">
-              <svg class="icon-default" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <svg class="icon-default" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.2">
                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
               </svg>
-              <svg class="icon-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <svg class="icon-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="3">
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
             </span>
@@ -1741,11 +1781,13 @@
 
           <div id="badgeStep2" class="wf-step-node" role="listitem">
             <span class="wf-step-icon" aria-hidden="true">
-              <svg class="icon-default" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <svg class="icon-default" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.2">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                 <circle cx="12" cy="7" r="4"></circle>
               </svg>
-              <svg class="icon-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <svg class="icon-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="3">
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
             </span>
@@ -1761,11 +1803,13 @@
 
           <div id="badgeStep3" class="wf-step-node" role="listitem">
             <span class="wf-step-icon" aria-hidden="true">
-              <svg class="icon-default" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <svg class="icon-default" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.2">
                 <polyline points="4 17 10 11 4 5"></polyline>
                 <line x1="12" y1="19" x2="20" y2="19"></line>
               </svg>
-              <svg class="icon-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <svg class="icon-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="3">
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
             </span>
@@ -1925,9 +1969,12 @@
               </div>
               <div id="terminalLogBody" class="terminal-body">
                 <div class="term-log-line"><span class="term-check">[&#10003;]</span><span>Slot reserved</span></div>
-                <div class="term-log-line"><span class="term-check">[&#10003;]</span><span>Calendar invite sent</span></div>
-                <div class="term-log-line"><span class="term-check">[&#10003;]</span><span>Google Meet link generated</span></div>
-                <div class="term-log-line"><span class="term-check">[&#10003;]</span><span>Confirmation email delivered</span></div>
+                <div class="term-log-line"><span class="term-check">[&#10003;]</span><span>Calendar invite sent</span>
+                </div>
+                <div class="term-log-line"><span class="term-check">[&#10003;]</span><span>Google Meet link
+                    generated</span></div>
+                <div class="term-log-line"><span class="term-check">[&#10003;]</span><span>Confirmation email
+                    delivered</span></div>
                 <div class="term-subnote">Calendar invite with the Google Meet link has been sent to your email.</div>
               </div>
             </div>
@@ -2011,6 +2058,8 @@
 
     (function () {
       const IST_TIMEZONE = "Asia/Kolkata";
+      const MIN_NOTICE_MINUTES = 120;
+      const FETCH_TIMEOUT_MS = 12000;
       const DAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
       const DAYS_FULL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
       const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -2022,7 +2071,9 @@
         selectedTime: null,
         selectedPurposes: [],
         slotsCache: Object.create(null), // { "YYYY-MM-DD": ["10:00", ...] }
+        rangeLoaded: false,
         fetchToken: 0,
+        bgToken: 0,
         isSubmitting: false,
         lastBooking: null,
         logTimers: []
@@ -2333,33 +2384,87 @@
         slotConflictBanner.classList.remove("visible");
       }
 
-      function filterPastSlotsForToday(dateStr, slots) {
-        const todayStr = getTodayIstDateString();
-        if (dateStr !== todayStr) {
-          return slots.slice();
-        }
-        const nowIstMins = getCurrentIstMinutes();
+      function filterPastSlotsForDate(dateStr, slots) {
+        if (!Array.isArray(slots)) return [];
+        const cutoffMs = Date.now() + MIN_NOTICE_MINUTES * 60 * 1000;
         return slots.filter(function (time24) {
-          return timeStringToMinutes(time24) > nowIstMins;
+          const slotStartMs = new Date(dateStr + "T" + time24 + ":00+05:30").getTime();
+          return slotStartMs > cutoffMs;
         });
       }
 
-      async function fetchSlotsApi(dateStr) {
+      function arraysEqual(a, b) {
+        if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+        for (let i = 0; i < a.length; i++) {
+          if (a[i] !== b[i]) return false;
+        }
+        return true;
+      }
+
+      async function fetchJsonWithTimeout(url, options) {
+        const controller = new AbortController();
+        const timerId = setTimeout(function () {
+          controller.abort();
+        }, FETCH_TIMEOUT_MS);
+
+        try {
+          const fetchOpts = Object.assign({}, options || {}, {
+            signal: controller.signal,
+            redirect: "follow"
+          });
+          const response = await fetch(url, fetchOpts);
+          if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+          }
+          return await response.json();
+        } catch (err) {
+          if (err && err.name === "AbortError") {
+            throw new Error("Request timed out. Please tap Retry.");
+          }
+          throw err;
+        } finally {
+          clearTimeout(timerId);
+        }
+      }
+
+      async function fetchRangeSlotsApi(fromDateStr, daysCount) {
+        const sep = CONFIG.APPS_SCRIPT_URL.indexOf("?") !== -1 ? "&" : "?";
         const url =
           CONFIG.APPS_SCRIPT_URL +
-          (CONFIG.APPS_SCRIPT_URL.indexOf("?") !== -1 ? "&" : "?") +
+          sep +
+          "from=" + encodeURIComponent(fromDateStr) +
+          "&days=" + encodeURIComponent(String(daysCount));
+
+        const data = await fetchJsonWithTimeout(url, { method: "GET" });
+        if (!data || data.status === "error") {
+          throw new Error((data && data.message) || "Could not load availability.");
+        }
+        if (!data.days || typeof data.days !== "object") {
+          throw new Error("Invalid range response from server.");
+        }
+
+        const nextCache = Object.create(null);
+        Object.keys(data.days).forEach(function (dayStr) {
+          nextCache[dayStr] = filterPastSlotsForDate(dayStr, data.days[dayStr]);
+        });
+        state.slotsCache = nextCache;
+        state.rangeLoaded = true;
+        return nextCache;
+      }
+
+      async function fetchSlotsApi(dateStr) {
+        const sep = CONFIG.APPS_SCRIPT_URL.indexOf("?") !== -1 ? "&" : "?";
+        const url =
+          CONFIG.APPS_SCRIPT_URL +
+          sep +
           "date=" + encodeURIComponent(dateStr);
 
-        const response = await fetch(url, { method: "GET", redirect: "follow" });
-        if (!response.ok) {
-          throw new Error("HTTP " + response.status);
-        }
-        const data = await response.json();
+        const data = await fetchJsonWithTimeout(url, { method: "GET" });
         if (data && data.status === "error") {
           throw new Error(data.message || "Could not load availability.");
         }
         const rawSlots = Array.isArray(data) ? data : (Array.isArray(data.slots) ? data.slots : []);
-        const filtered = filterPastSlotsForToday(dateStr, rawSlots);
+        const filtered = filterPastSlotsForDate(dateStr, rawSlots);
         state.slotsCache[dateStr] = filtered;
         return filtered;
       }
@@ -2384,7 +2489,36 @@
         autoAdvanceNote.classList.remove("visible");
       }
 
-      async function selectDate(dateStr, forceRefresh, preserveAutoNote) {
+      function renderSlotsForDateFromArray(dateStr, rawSlots) {
+        const slots = filterPastSlotsForDate(dateStr, rawSlots);
+        state.slotsCache[dateStr] = slots;
+        slotsArea.setAttribute("aria-busy", "false");
+
+        if (slots.length > 0) {
+          updateNextAvailableBadgeFromCache();
+          renderGroupedSlots(dateStr, slots);
+        } else {
+          renderNoSlotsWithSuggestion(dateStr);
+        }
+        return slots;
+      }
+
+      async function revalidateDateInBackground(dateStr, renderedSlots) {
+        const bgToken = ++state.bgToken;
+        try {
+          const freshSlots = await fetchSlotsApi(dateStr);
+          if (bgToken !== state.bgToken || state.selectedDate !== dateStr) return;
+          if (!arraysEqual(renderedSlots, freshSlots)) {
+            renderSlotsForDateFromArray(dateStr, freshSlots);
+          } else {
+            updateNextAvailableBadgeFromCache();
+          }
+        } catch (_) {
+          // Silent background revalidation never disrupts cached UI
+        }
+      }
+
+      async function selectDate(dateStr, forceRefresh, preserveAutoNote, skipRevalidate) {
         state.selectedDate = dateStr;
         state.selectedTime = null;
         if (!preserveAutoNote) {
@@ -2402,23 +2536,24 @@
             : formatReadableDate(dateStr);
         slotsHeading.textContent = "Available times — " + dayPrefix;
 
+        // Instant render from slotsCache + background stale-while-revalidate
+        if (!forceRefresh && Array.isArray(state.slotsCache[dateStr])) {
+          ++state.fetchToken; // Cancel any pending foreground fetch
+          const renderedSlots = renderSlotsForDateFromArray(dateStr, state.slotsCache[dateStr]);
+          if (!skipRevalidate) {
+            revalidateDateInBackground(dateStr, renderedSlots);
+          }
+          return;
+        }
+
+        // Fallback single-date fetch (when range failed or cache not yet populated)
         const token = ++state.fetchToken;
         renderSlotsSkeleton();
 
         try {
-          const slots = (!forceRefresh && Array.isArray(state.slotsCache[dateStr]))
-            ? filterPastSlotsForToday(dateStr, state.slotsCache[dateStr])
-            : await fetchSlotsApi(dateStr);
-
+          const slots = await fetchSlotsApi(dateStr);
           if (token !== state.fetchToken) return;
-          slotsArea.setAttribute("aria-busy", "false");
-
-          if (slots.length > 0) {
-            updateNextAvailableBadge(dateStr, slots[0]);
-            renderGroupedSlots(dateStr, slots);
-          } else {
-            await renderNoSlotsWithSuggestion(dateStr, token);
-          }
+          renderSlotsForDateFromArray(dateStr, slots);
         } catch (err) {
           if (token !== state.fetchToken) return;
           slotsArea.setAttribute("aria-busy", "false");
@@ -2447,6 +2582,13 @@
         }
         nextAvailableText.textContent = "Next available: " + dayLabel + ", " + formatTime12h(firstSlot) + " IST";
         nextAvailablePill.classList.add("visible");
+      }
+
+      function updateNextAvailableBadgeFromCache() {
+        const earliest = findNextAvailableFromCache(null);
+        if (earliest) {
+          updateNextAvailableBadge(earliest.item.dateStr, earliest.firstSlot);
+        }
       }
 
       function renderGroupedSlots(dateStr, slots) {
@@ -2511,36 +2653,28 @@
         });
       }
 
-      async function findNextAvailableDayAndSlot(afterDateStr) {
-        const startIdx = state.dateList.findIndex(function (d) { return d.dateStr === afterDateStr; });
-        const candidates = state.dateList.slice(Math.max(0, startIdx + 1)).filter(function (d) {
-          return !d.isSunday;
-        });
+      function findNextAvailableFromCache(afterDateStr) {
+        const startIdx = afterDateStr
+          ? state.dateList.findIndex(function (d) { return d.dateStr === afterDateStr; }) + 1
+          : 0;
 
-        const maxProbe = Math.min(candidates.length, 5);
-        for (let i = 0; i < maxProbe; i++) {
-          const cand = candidates[i];
-          try {
-            const slots = Array.isArray(state.slotsCache[cand.dateStr])
-              ? filterPastSlotsForToday(cand.dateStr, state.slotsCache[cand.dateStr])
-              : await fetchSlotsApi(cand.dateStr);
-            if (slots.length > 0) {
-              return { item: cand, firstSlot: slots[0] };
-            }
-          } catch (_) {
-            // Continue searching next candidate
+        for (let i = Math.max(0, startIdx); i < state.dateList.length; i++) {
+          const cand = state.dateList[i];
+          if (cand.isSunday) continue;
+          const cached = state.slotsCache[cand.dateStr];
+          if (!Array.isArray(cached)) continue;
+          const open = filterPastSlotsForDate(cand.dateStr, cached);
+          state.slotsCache[cand.dateStr] = open;
+          if (open.length > 0) {
+            return { item: cand, firstSlot: open[0] };
           }
         }
         return null;
       }
 
-      async function renderNoSlotsWithSuggestion(dateStr, token) {
-        const nextOpen = await findNextAvailableDayAndSlot(dateStr);
-        if (token !== state.fetchToken) return;
-
-        if (nextOpen) {
-          updateNextAvailableBadge(nextOpen.item.dateStr, nextOpen.firstSlot);
-        }
+      function renderNoSlotsWithSuggestion(dateStr) {
+        const nextOpen = findNextAvailableFromCache(dateStr);
+        updateNextAvailableBadgeFromCache();
 
         const card = document.createElement("div");
         card.className = "empty-state-card";
@@ -2705,20 +2839,13 @@
         setSubmittingState(true);
 
         try {
-          const response = await fetch(CONFIG.APPS_SCRIPT_URL, {
+          const result = await fetchJsonWithTimeout(CONFIG.APPS_SCRIPT_URL, {
             method: "POST",
             headers: {
               "Content-Type": "text/plain;charset=utf-8"
             },
-            body: JSON.stringify(payload),
-            redirect: "follow"
+            body: JSON.stringify(payload)
           });
-
-          if (!response.ok) {
-            throw new Error("Server returned HTTP " + response.status);
-          }
-
-          const result = await response.json();
 
           if (!result || result.status !== "success") {
             const errCode = result && result.code ? result.code : "";
@@ -2726,13 +2853,13 @@
             const isSlotConflict =
               errCode === "SLOT_UNAVAILABLE" ||
               errCode === "PAST_SLOT" ||
-              /no longer available|just booked|already passed/i.test(errMsg);
+              /no longer available|just booked|already passed|advance notice/i.test(errMsg);
 
             if (isSlotConflict) {
               delete state.slotsCache[state.selectedDate];
               showConflictBanner("That slot was just booked, please choose another.");
               setStep(1);
-              selectDate(state.selectedDate, true);
+              await refreshRangeAndRenderDate(state.selectedDate);
               return;
             }
 
@@ -2787,6 +2914,10 @@
         };
 
         delete state.slotsCache[payload.date];
+        // Refresh full range cache after booking success
+        fetchRangeSlotsApi(getTodayIstDateString(), CONFIG.DAYS_AHEAD)
+          .then(function () { updateNextAvailableBadgeFromCache(); })
+          .catch(function () { });
 
         confirmDateVal.textContent = formatReadableDate(payload.date);
         confirmTimeIstVal.textContent = formatTime12h(payload.time) + " IST";
@@ -2991,15 +3122,45 @@
         otherPurposeWrap.style.display = "none";
         clearAllFieldErrors();
         setStep(1);
-        selectDate(state.selectedDate, true);
+        selectDate(state.selectedDate, !Array.isArray(state.slotsCache[state.selectedDate]));
       });
 
-      // Boot: scan open working days sequentially so if Today has 0 slots left,
-      // we auto-select the next available day with a helpful notice.
+      function selectFirstAvailableDateFromCache() {
+        const openDays = state.dateList.filter(function (d) { return !d.isSunday; });
+        const todayItem = state.dateList[0];
+        const firstOpen = findNextAvailableFromCache(null);
+
+        if (firstOpen) {
+          const todayWasSkipped = todayItem && !todayItem.isSunday && firstOpen.item.dateStr !== todayItem.dateStr;
+          if (todayWasSkipped) {
+            showAutoAdvanceNote("No slots left for today \u2014 showing the next available day.");
+          } else {
+            hideAutoAdvanceNote();
+          }
+          selectDate(firstOpen.item.dateStr, false, todayWasSkipped, true);
+          return;
+        }
+
+        if (openDays.length > 0) {
+          selectDate(openDays[0].dateStr, false, false, true);
+        }
+      }
+
+      async function refreshRangeAndRenderDate(dateStr) {
+        renderSlotsSkeleton();
+        try {
+          await fetchRangeSlotsApi(getTodayIstDateString(), CONFIG.DAYS_AHEAD);
+          selectDate(dateStr, false, false, true);
+        } catch (_) {
+          selectDate(dateStr, true);
+        }
+      }
+
+      // Boot: single range request for the visible 14 days starting from today (IST),
+      // showing the skeleton loader only on this first load (or falling back to per-date on error).
       async function initBookingFlow() {
         buildDateList();
         const openDays = state.dateList.filter(function (d) { return !d.isSunday; });
-        const todayItem = state.dateList[0];
 
         if (openDays.length === 0) {
           renderDateStrip();
@@ -3011,32 +3172,13 @@
         slotsHeading.textContent = "Available times — " + (openDays[0].index === 0 ? "Today" : "Tomorrow");
         renderSlotsSkeleton();
 
-        const token = ++state.fetchToken;
-
-        for (let i = 0; i < openDays.length; i++) {
-          const cand = openDays[i];
-          try {
-            const slots = await fetchSlotsApi(cand.dateStr);
-            if (token !== state.fetchToken) return;
-
-            if (slots.length > 0) {
-              const todayWasSkipped = todayItem && !todayItem.isSunday && cand.dateStr !== todayItem.dateStr;
-              if (todayWasSkipped) {
-                showAutoAdvanceNote("No slots left for today \u2014 showing the next available day.");
-              } else {
-                hideAutoAdvanceNote();
-              }
-              await selectDate(cand.dateStr, false, todayWasSkipped);
-              return;
-            }
-          } catch (_) {
-            if (token !== state.fetchToken) return;
-            await selectDate(cand.dateStr, true, false);
-            return;
-          }
+        try {
+          await fetchRangeSlotsApi(state.todayIstStr, CONFIG.DAYS_AHEAD);
+          selectFirstAvailableDateFromCache();
+        } catch (_) {
+          // Fallback to existing per-date fetching with skeleton & Retry button
+          selectDate(openDays[0].dateStr, true, false);
         }
-
-        await selectDate(openDays[0].dateStr, false, false);
       }
 
       initBookingFlow();
